@@ -1,0 +1,8 @@
+{
+  "patient_profile_id": "PAT001",
+  "age": 65,
+  "sex": "male",
+  "date_of_birth": "1961-06-15",
+  "fasting_status": "fasting",
+  "synthetic": true
+}

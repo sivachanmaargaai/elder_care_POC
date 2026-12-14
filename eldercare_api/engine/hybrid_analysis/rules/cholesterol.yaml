@@ -1,0 +1,135 @@
+analysis_type: lipid_profile
+rule_version: "1.0"
+parameters:
+  total_cholesterol:
+    display_name: Total Cholesterol
+    description: Total amount of cholesterol carried in blood lipoproteins.
+    aliases: [TC, CHOL, Total Cholesterol]
+    unit: mg/dL
+    minimum_age: 18
+    specimen: serum
+    reference_source: MAYO_LPSC1
+    preferred_categories: [Desirable]
+    direction_toward_preferred_range: Decreasing
+    classifications:
+      - {name: Desirable, upper: 200}
+      - {name: Borderline High, lower: 200, upper: 240}
+      - {name: High, lower: 240}
+  ldl_cholesterol:
+    display_name: LDL Cholesterol
+    description: Cholesterol carried by low-density lipoproteins.
+    aliases: [LDL-C, LDL Cholesterol]
+    unit: mg/dL
+    minimum_age: 18
+    specimen: serum
+    reference_source: MAYO_LPSC1
+    preferred_categories: [Desirable]
+    direction_toward_preferred_range: Decreasing
+    classifications:
+      - {name: Desirable, upper: 100}
+      - {name: Above Desirable, lower: 100, upper: 130}
+      - {name: Borderline High, lower: 130, upper: 160}
+      - {name: High, lower: 160, upper: 190}
+      - {name: Very High, lower: 190}
+  hdl_cholesterol:
+    display_name: HDL Cholesterol
+    description: Cholesterol carried by high-density lipoproteins.
+    aliases: [HDL-C, HDL Cholesterol]
+    unit: mg/dL
+    minimum_age: 18
+    specimen: serum
+    reference_source: MAYO_LPSC1
+    preferred_categories: [Acceptable]
+    direction_toward_preferred_range: Increasing
+    classifications:
+      male:
+        - {name: Low, upper: 40}
+        - {name: Acceptable, lower: 40}
+      female:
+        - {name: Low, upper: 50}
+        - {name: Acceptable, lower: 50}
+  triglycerides:
+    display_name: Triglycerides
+    description: Concentration of triglycerides in the specimen.
+    aliases: [TG, Triglycerides]
+    unit: mg/dL
+    minimum_age: 18
+    specimen: serum
+    fasting: fasting
+    reference_source: MAYO_LPSC1
+    preferred_categories: [Normal]
+    direction_toward_preferred_range: Decreasing
+    classifications:
+      - {name: Normal, upper: 150}
+      - {name: Borderline High, lower: 150, upper: 200}
+      - {name: High, lower: 200, upper: 500}
+      - {name: Very High, lower: 500}
+  non_hdl_cholesterol:
+    display_name: Non-HDL Cholesterol
+    description: Total cholesterol minus HDL cholesterol.
+    aliases: [Non-HDL-C, Non-HDL Cholesterol]
+    unit: mg/dL
+    minimum_age: 18
+    specimen: serum
+    reference_source: MAYO_LPSC1
+    preferred_categories: [Desirable]
+    direction_toward_preferred_range: Decreasing
+    consistency: {operation: difference, operands: [total_cholesterol, hdl_cholesterol]}
+    classifications:
+      - {name: Desirable, upper: 130}
+      - {name: Above Desirable, lower: 130, upper: 160}
+      - {name: Borderline High, lower: 160, upper: 190}
+      - {name: High, lower: 190, upper: 220}
+      - {name: Very High, lower: 220}
+  total_cholesterol_hdl_ratio:
+    display_name: TC/HDL Ratio
+    description: Dimensionless ratio of total cholesterol to HDL cholesterol.
+    aliases: [CHOL/HDLC Ratio, TC/HDL Ratio]
+    unit: Ratio
+    minimum_age: 20
+    specimen: serum
+    reference_source: QUEST_19543
+    preferred_categories: [Within Reference Range]
+    direction_toward_preferred_range: Decreasing
+    consistency: {operation: ratio, operands: [total_cholesterol, hdl_cholesterol]}
+    classifications:
+      - {name: Within Reference Range, upper: 5.0}
+      - {name: Above Reference Range, lower: 5.0}
+  ldl_hdl_ratio:
+    display_name: LDL/HDL Ratio
+    description: Dimensionless ratio of LDL cholesterol to HDL cholesterol.
+    aliases: [LDL/HDL Ratio]
+    unit: Ratio
+    minimum_age: 20
+    specimen: serum
+    reference_source: QUEST_19543
+    preferred_categories: [Below Average Risk]
+    direction_toward_preferred_range: Decreasing
+    consistency: {operation: ratio, operands: [ldl_cholesterol, hdl_cholesterol]}
+    classifications:
+      male:
+        - {name: Below Average Risk, upper: 2.28}
+        - {name: Average Risk, lower: 2.29, upper: 4.90, upper_inclusive: true}
+        - {name: Moderate Risk, lower: 4.91, upper: 7.12, upper_inclusive: true}
+        - {name: High Risk, lower: 7.13, lower_inclusive: false}
+      female:
+        - {name: Below Average Risk, upper: 2.34}
+        - {name: Average Risk, lower: 2.35, upper: 4.12, upper_inclusive: true}
+        - {name: Moderate Risk, lower: 4.13, upper: 5.56, upper_inclusive: true}
+        - {name: High Risk, lower: 5.57, lower_inclusive: false}
+combined_rules:
+  - id: LIPID_COMBINED_001
+    conditions: {total_cholesterol: [High], ldl_cholesterol: [High, Very High]}
+    finding: Total cholesterol and LDL cholesterol are high.
+  - id: LIPID_COMBINED_002
+    conditions: {ldl_cholesterol: [High, Very High], triglycerides: [Borderline High, High, Very High]}
+    finding: High LDL cholesterol co-occurs with elevated triglycerides.
+  - id: LIPID_COMBINED_003
+    conditions: {hdl_cholesterol: [Low], triglycerides: [Borderline High, High, Very High]}
+    finding: Low HDL cholesterol co-occurs with elevated triglycerides.
+  - id: LIPID_COMBINED_004
+    conditions: {non_hdl_cholesterol: [High, Very High], total_cholesterol_hdl_ratio: [Above Reference Range]}
+    finding: High non-HDL cholesterol co-occurs with an elevated TC/HDL ratio.
+  - id: LIPID_COMBINED_005
+    conditions: {ldl_cholesterol: [Above Desirable, Borderline High, High, Very High], non_hdl_cholesterol: [Above Desirable, Borderline High, High, Very High]}
+    finding: LDL and Non-HDL cholesterol remain above their configured desirable ranges.

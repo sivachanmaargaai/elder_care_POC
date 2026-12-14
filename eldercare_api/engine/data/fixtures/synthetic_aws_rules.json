@@ -1,0 +1,386 @@
+{
+  "fixture_provenance": "Hand-authored synthetic example from the task specification",
+  "synthetic": true,
+  "patient_profile_id": "synthetic-aws-rules",
+  "patient_context": {
+    "date_of_birth": "1961-06-15",
+    "age_years": 65,
+    "sex": "Male"
+  },
+  "total_reports": 2,
+  "data_quality_summary": {},
+  "reports": [
+    {
+      "report_id": "synthetic-rules-2",
+      "file_name": "synthetic-2.pdf",
+      "report": {
+        "verification_context": {},
+        "analysis_readiness": {
+          "status": "blocked",
+          "blocking_reasons": [
+            "clinical_authorization_not_implemented",
+            "patient_identity_not_verified",
+            "report_date_not_verified",
+            "report_source_not_verified",
+            "report_verification_not_current",
+            "standardization_approval_pending",
+            "synthetic_report_not_for_clinical_use"
+          ]
+        },
+        "report_name": "LIPID PROFILE",
+        "report_type": "blood",
+        "sample_collection_date": "2026-12-02",
+        "patient_context": {
+          "date_of_birth": "1961-06-15",
+          "age_years": 65,
+          "sex": "Male"
+        },
+        "fasting_status": "fasting",
+        "fasting_duration_hours": "12.00",
+        "specimen": "Serum",
+        "parameters": [
+          {
+            "test_name": "Total Cholesterol",
+            "standard_test_name": "total_cholesterol",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "190.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "LDL Cholesterol",
+            "standard_test_name": "ldl_cholesterol",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "112.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "HDL Cholesterol",
+            "standard_test_name": "hdl_cholesterol",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "55.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "Triglycerides",
+            "standard_test_name": "triglycerides",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "115.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "Non-HDL Cholesterol",
+            "standard_test_name": "non_hdl_cholesterol",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "135.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "TC/HDL Ratio",
+            "standard_test_name": "total_cholesterol_hdl_ratio",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "3.50000000",
+            "unit": "Ratio",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "LDL/HDL Ratio",
+            "standard_test_name": "ldl_hdl_ratio",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "2.00000000",
+            "unit": "Ratio",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "synthetic-rules-1",
+      "file_name": "synthetic-1.pdf",
+      "report": {
+        "verification_context": {},
+        "analysis_readiness": {
+          "status": "blocked",
+          "blocking_reasons": [
+            "clinical_authorization_not_implemented",
+            "patient_identity_not_verified",
+            "report_date_not_verified",
+            "report_source_not_verified",
+            "report_verification_not_current",
+            "standardization_approval_pending",
+            "synthetic_report_not_for_clinical_use"
+          ]
+        },
+        "report_name": "LIPID PROFILE",
+        "report_type": "blood",
+        "sample_collection_date": "2026-11-20",
+        "patient_context": {
+          "date_of_birth": "1961-06-15",
+          "age_years": 65,
+          "sex": "Male"
+        },
+        "fasting_status": "fasting",
+        "fasting_duration_hours": "12.00",
+        "specimen": "Serum",
+        "parameters": [
+          {
+            "test_name": "Total Cholesterol",
+            "standard_test_name": "total_cholesterol",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "218.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "LDL Cholesterol",
+            "standard_test_name": "ldl_cholesterol",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "143.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "HDL Cholesterol",
+            "standard_test_name": "hdl_cholesterol",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "48.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "Triglycerides",
+            "standard_test_name": "triglycerides",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "135.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "Non-HDL Cholesterol",
+            "standard_test_name": "non_hdl_cholesterol",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "170.00000000",
+            "unit": "mg/dL",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "TC/HDL Ratio",
+            "standard_test_name": "total_cholesterol_hdl_ratio",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "4.50000000",
+            "unit": "Ratio",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          },
+          {
+            "test_name": "LDL/HDL Ratio",
+            "standard_test_name": "ldl_hdl_ratio",
+            "standardization_status": "matched",
+            "standardization_review_status": "pending",
+            "value_numeric": "3.00000000",
+            "unit": "Ratio",
+            "review_status": "needs_review",
+            "standardization_validation": {
+              "catalog_match_valid": true,
+              "unit_validation_passed": true,
+              "numeric_value_valid": true,
+              "technical_validation_passed": true,
+              "standardization_approved": false,
+              "requires_manual_review": true
+            },
+            "reference_range_context": {
+              "laboratory_reference_available": true,
+              "laboratory_reference_verified": false,
+              "laboratory_reference_included": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic[email]
+pydantic-settings
+sqlalchemy
+alembic
+psycopg[binary]
+pwdlib[argon2]
+PyJWT
+redis
+python-multipart
+openai
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+PyYAML==6.0.4

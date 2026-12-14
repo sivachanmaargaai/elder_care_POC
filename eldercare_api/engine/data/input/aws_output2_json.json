@@ -1,0 +1,1176 @@
+{
+    "schema_version": "1.0",
+    "analysis_type": "lipid_profile",
+    "is_synthetic": true,
+    "patient_profile_id": "48b8e285-c200-4f6b-8585-600851da66e5",
+    "patient_context": {
+        "date_of_birth": "1961-06-15",
+        "age_years": 65,
+        "sex": "male"
+    },
+    "total_reports": 6,
+    "data_quality": {
+        "status": "blocked",
+        "clinical_analysis_allowed": false,
+        "analysis_ready_reports": 0,
+        "technically_valid_parameters": 42,
+        "approved_parameters": 0,
+        "blocking_issues": [
+            "clinical_authorization_not_implemented",
+            "patient_identity_not_verified",
+            "report_date_not_verified",
+            "report_source_not_verified",
+            "report_verification_not_current",
+            "standardization_approval_pending",
+            "synthetic_report_not_for_clinical_use"
+        ],
+        "warnings": [
+            "laboratory_reference_ranges_not_verified",
+            "reference_range_unit_unknown"
+        ],
+        "requires_manual_review": true,
+        "total_parameters": 42
+    },
+    "reports": [
+        {
+            "report_id": "be642a4e-06be-4769-b963-1e41ee54652b",
+            "extraction_id": "7754b418-a4bb-4b7e-ace8-02b51ed4d71f",
+            "file_name": "lipid_profile_sample_6_complete.pdf",
+            "laboratory_name": "Lab E - Sample Medical Laboratory",
+            "report_date": "2026-10-05",
+            "sample_collection_date": "2026-10-05",
+            "sample_collection_time": "08:20:00Z",
+            "patient_context": {
+                "date_of_birth": "1961-06-15",
+                "age_years": 65,
+                "sex": "male"
+            },
+            "specimen": "Serum",
+            "fasting_status": "fasting",
+            "fasting_duration_hours": 12,
+            "reference_applies_to": "adult male, fasting serum specimen (synthetic QA reference values)",
+            "quality": {
+                "analysis_status": "blocked",
+                "verification_status": "pending",
+                "source_verified": false,
+                "date_verified": false,
+                "patient_identity_verified": false,
+                "duplicate_status": "unique",
+                "reference_ranges_verified": false,
+                "is_synthetic": true,
+                "demographic_status": "matched",
+                "collection_time_source": "confirmed_extraction_unverified",
+                "clinical_analysis_allowed": false,
+                "trend_analysis_allowed": false,
+                "blocking_issues": [
+                    "clinical_authorization_not_implemented",
+                    "patient_identity_not_verified",
+                    "report_date_not_verified",
+                    "report_source_not_verified",
+                    "report_verification_not_current",
+                    "standardization_approval_pending",
+                    "synthetic_report_not_for_clinical_use"
+                ]
+            },
+            "parameters": [
+                {
+                    "parameter": "total_cholesterol",
+                    "value": 252,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-05",
+                    "reference_ranges": [
+                        {
+                            "text": "<200",
+                            "comparator": "<",
+                            "high": 200,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_cholesterol",
+                    "value": 177,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-05",
+                    "reference_ranges": [
+                        {
+                            "text": "<100",
+                            "comparator": "<",
+                            "high": 100,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "hdl_cholesterol",
+                    "value": 36,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-05",
+                    "reference_ranges": [
+                        {
+                            "text": ">=40",
+                            "comparator": ">=",
+                            "low": 40,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "low",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "triglycerides",
+                    "value": 210,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-05",
+                    "reference_ranges": [
+                        {
+                            "text": "<150",
+                            "comparator": "<",
+                            "high": 150,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "non_hdl_cholesterol",
+                    "value": 216,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-05",
+                    "reference_ranges": [
+                        {
+                            "text": "<130",
+                            "comparator": "<",
+                            "high": 130,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Calculation: TC minus HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "total_cholesterol_hdl_ratio",
+                    "value": 7,
+                    "unit": "Ratio",
+                    "test_date": "2026-10-05",
+                    "reference_ranges": [
+                        {
+                            "text": "<5.0",
+                            "comparator": "<",
+                            "high": 5,
+                            "unit": "Ratio"
+                        }
+                    ],
+                    "method": "Calculation: TC divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_hdl_ratio",
+                    "value": 4.9,
+                    "unit": "Ratio",
+                    "test_date": "2026-10-05",
+                    "reference_ranges": [
+                        {
+                            "text": "<2.28*",
+                            "comparator": "<",
+                            "high": 2.28,
+                            "unit": "Ratio"
+                        }
+                    ],
+                    "method": "Calculation: LDL divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                }
+            ]
+        },
+        {
+            "report_id": "24b53d76-7dbf-480e-9eb2-da945f544d46",
+            "extraction_id": "997ae37a-c1e9-4d16-9701-a72f0d65d843",
+            "file_name": "lipid_profile_sample_7_complete.pdf",
+            "laboratory_name": "Lab E - Sample Medical Laboratory",
+            "report_date": "2026-10-19",
+            "sample_collection_date": "2026-10-19",
+            "sample_collection_time": "08:45:00Z",
+            "patient_context": {
+                "date_of_birth": "1961-06-15",
+                "age_years": 65,
+                "sex": "male"
+            },
+            "specimen": "Serum",
+            "fasting_status": "fasting",
+            "fasting_duration_hours": 11,
+            "reference_applies_to": "adult male, fasting serum specimen (synthetic QA reference values)",
+            "quality": {
+                "analysis_status": "blocked",
+                "verification_status": "pending",
+                "source_verified": false,
+                "date_verified": false,
+                "patient_identity_verified": false,
+                "duplicate_status": "unique",
+                "reference_ranges_verified": false,
+                "is_synthetic": true,
+                "demographic_status": "matched",
+                "collection_time_source": "confirmed_extraction_unverified",
+                "clinical_analysis_allowed": false,
+                "trend_analysis_allowed": false,
+                "blocking_issues": [
+                    "clinical_authorization_not_implemented",
+                    "patient_identity_not_verified",
+                    "report_date_not_verified",
+                    "report_source_not_verified",
+                    "report_verification_not_current",
+                    "standardization_approval_pending",
+                    "synthetic_report_not_for_clinical_use"
+                ]
+            },
+            "parameters": [
+                {
+                    "parameter": "total_cholesterol",
+                    "value": 232,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-19",
+                    "reference_ranges": [
+                        {
+                            "text": "<200",
+                            "comparator": "<",
+                            "high": 200,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_cholesterol",
+                    "value": 152,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-19",
+                    "reference_ranges": [
+                        {
+                            "text": "<100",
+                            "comparator": "<",
+                            "high": 100,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "hdl_cholesterol",
+                    "value": 40,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-19",
+                    "reference_ranges": [
+                        {
+                            "text": ">=40",
+                            "comparator": ">=",
+                            "low": 40,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "triglycerides",
+                    "value": 190,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-19",
+                    "reference_ranges": [
+                        {
+                            "text": "<150",
+                            "comparator": "<",
+                            "high": 150,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "non_hdl_cholesterol",
+                    "value": 192,
+                    "unit": "mg/dL",
+                    "test_date": "2026-10-19",
+                    "reference_ranges": [
+                        {
+                            "text": "<130",
+                            "comparator": "<",
+                            "high": 130,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: TC minus HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "total_cholesterol_hdl_ratio",
+                    "value": 5.8,
+                    "unit": "Ratio",
+                    "test_date": "2026-10-19",
+                    "reference_ranges": [
+                        {
+                            "text": "<5.0",
+                            "comparator": "<",
+                            "high": 5,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: TC divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_hdl_ratio",
+                    "value": 3.8,
+                    "unit": "Ratio",
+                    "test_date": "2026-10-19",
+                    "reference_ranges": [
+                        {
+                            "text": "<2.28*",
+                            "comparator": "<",
+                            "high": 2.28,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: LDL divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                }
+            ]
+        },
+        {
+            "report_id": "c4ef2cf1-0ce0-4024-abc6-a89006a18a49",
+            "extraction_id": "cb83805b-52d0-40d4-9ad8-ce189ad063b4",
+            "file_name": "lipid_profile_sample_8_complete.pdf",
+            "laboratory_name": "Lab E - Sample Medical Laboratory",
+            "report_date": "2026-11-02",
+            "sample_collection_date": "2026-11-02",
+            "sample_collection_time": "09:10:00Z",
+            "patient_context": {
+                "date_of_birth": "1961-06-15",
+                "age_years": 65,
+                "sex": "male"
+            },
+            "specimen": "Serum",
+            "fasting_status": "fasting",
+            "fasting_duration_hours": 10,
+            "reference_applies_to": "adult male, fasting serum specimen (synthetic QA reference values)",
+            "quality": {
+                "analysis_status": "blocked",
+                "verification_status": "pending",
+                "source_verified": false,
+                "date_verified": false,
+                "patient_identity_verified": false,
+                "duplicate_status": "unique",
+                "reference_ranges_verified": false,
+                "is_synthetic": true,
+                "demographic_status": "matched",
+                "collection_time_source": "confirmed_extraction_unverified",
+                "clinical_analysis_allowed": false,
+                "trend_analysis_allowed": false,
+                "blocking_issues": [
+                    "clinical_authorization_not_implemented",
+                    "patient_identity_not_verified",
+                    "report_date_not_verified",
+                    "report_source_not_verified",
+                    "report_verification_not_current",
+                    "standardization_approval_pending",
+                    "synthetic_report_not_for_clinical_use"
+                ]
+            },
+            "parameters": [
+                {
+                    "parameter": "total_cholesterol",
+                    "value": 246,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<200",
+                            "comparator": "<",
+                            "high": 200,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_cholesterol",
+                    "value": 169,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<100",
+                            "comparator": "<",
+                            "high": 100,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "hdl_cholesterol",
+                    "value": 39,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-02",
+                    "reference_ranges": [
+                        {
+                            "text": ">=40",
+                            "comparator": ">=",
+                            "low": 40,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "low",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "triglycerides",
+                    "value": 205,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<150",
+                            "comparator": "<",
+                            "high": 150,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "non_hdl_cholesterol",
+                    "value": 207,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<130",
+                            "comparator": "<",
+                            "high": 130,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: TC minus HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "total_cholesterol_hdl_ratio",
+                    "value": 6.3,
+                    "unit": "Ratio",
+                    "test_date": "2026-11-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<5.0",
+                            "comparator": "<",
+                            "high": 5,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: TC divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_hdl_ratio",
+                    "value": 4.3,
+                    "unit": "Ratio",
+                    "test_date": "2026-11-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<2.28*",
+                            "comparator": "<",
+                            "high": 2.28,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: LDL divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                }
+            ]
+        },
+        {
+            "report_id": "0ce34fb7-a7a1-4dee-b1da-c7eff169cfb2",
+            "extraction_id": "63942505-dace-448b-89a7-2e6b69ff8636",
+            "file_name": "lipid_profile_sample_3_complete.pdf",
+            "laboratory_name": "Lab C - Sample Pathology Centre",
+            "report_date": "2026-11-10",
+            "sample_collection_date": "2026-11-10",
+            "sample_collection_time": "08:30:00Z",
+            "patient_context": {
+                "date_of_birth": "1961-06-15",
+                "age_years": 65,
+                "sex": "male"
+            },
+            "specimen": "Serum",
+            "fasting_status": "fasting",
+            "fasting_duration_hours": 12,
+            "reference_applies_to": "adult male, fasting serum specimen (synthetic QA reference values)",
+            "quality": {
+                "analysis_status": "blocked",
+                "verification_status": "pending",
+                "source_verified": false,
+                "date_verified": false,
+                "patient_identity_verified": false,
+                "duplicate_status": "unique",
+                "reference_ranges_verified": false,
+                "is_synthetic": true,
+                "demographic_status": "matched",
+                "collection_time_source": "confirmed_extraction_unverified",
+                "clinical_analysis_allowed": false,
+                "trend_analysis_allowed": false,
+                "blocking_issues": [
+                    "clinical_authorization_not_implemented",
+                    "patient_identity_not_verified",
+                    "report_date_not_verified",
+                    "report_source_not_verified",
+                    "report_verification_not_current",
+                    "standardization_approval_pending",
+                    "synthetic_report_not_for_clinical_use"
+                ]
+            },
+            "parameters": [
+                {
+                    "parameter": "total_cholesterol",
+                    "value": 240,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-10",
+                    "reference_ranges": [
+                        {
+                            "text": "<200",
+                            "comparator": "<",
+                            "high": 200,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_cholesterol",
+                    "value": 162,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-10",
+                    "reference_ranges": [
+                        {
+                            "text": "<100",
+                            "comparator": "<",
+                            "high": 100,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "hdl_cholesterol",
+                    "value": 42,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-10",
+                    "reference_ranges": [
+                        {
+                            "text": ">=40",
+                            "comparator": ">=",
+                            "low": 40,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "triglycerides",
+                    "value": 180,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-10",
+                    "reference_ranges": [
+                        {
+                            "text": "<150",
+                            "comparator": "<",
+                            "high": 150,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "non_hdl_cholesterol",
+                    "value": 198,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-10",
+                    "reference_ranges": [
+                        {
+                            "text": "<130",
+                            "comparator": "<",
+                            "high": 130,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Calculation: TC minus HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "total_cholesterol_hdl_ratio",
+                    "value": 5.7,
+                    "unit": "Ratio",
+                    "test_date": "2026-11-10",
+                    "reference_ranges": [
+                        {
+                            "text": "<5.0",
+                            "comparator": "<",
+                            "high": 5,
+                            "unit": "Ratio"
+                        }
+                    ],
+                    "method": "Calculation: TC divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_hdl_ratio",
+                    "value": 3.9,
+                    "unit": "Ratio",
+                    "test_date": "2026-11-10",
+                    "reference_ranges": [
+                        {
+                            "text": "<2.28*",
+                            "comparator": "<",
+                            "high": 2.28,
+                            "unit": "Ratio"
+                        }
+                    ],
+                    "method": "Calculation: LDL divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                }
+            ]
+        },
+        {
+            "report_id": "9168b939-63d3-4f6d-b009-16dbacec55b1",
+            "extraction_id": "57c07379-9e6c-4ffa-8d4f-ef30f5de1548",
+            "file_name": "lipid_profile_sample_4_complete.pdf",
+            "laboratory_name": "Lab D - Sample Clinical Diagnostics",
+            "report_date": "2026-11-20",
+            "sample_collection_date": "2026-11-20",
+            "sample_collection_time": "08:15:00Z",
+            "patient_context": {
+                "date_of_birth": "1961-06-15",
+                "age_years": 65,
+                "sex": "male"
+            },
+            "specimen": "Serum",
+            "fasting_status": "fasting",
+            "fasting_duration_hours": 12,
+            "reference_applies_to": "adult male, fasting serum specimen (synthetic QA reference values).",
+            "quality": {
+                "analysis_status": "blocked",
+                "verification_status": "pending",
+                "source_verified": false,
+                "date_verified": false,
+                "patient_identity_verified": false,
+                "duplicate_status": "unique",
+                "reference_ranges_verified": false,
+                "is_synthetic": true,
+                "demographic_status": "matched",
+                "collection_time_source": "confirmed_extraction_unverified",
+                "clinical_analysis_allowed": false,
+                "trend_analysis_allowed": false,
+                "blocking_issues": [
+                    "clinical_authorization_not_implemented",
+                    "patient_identity_not_verified",
+                    "report_date_not_verified",
+                    "report_source_not_verified",
+                    "report_verification_not_current",
+                    "standardization_approval_pending",
+                    "synthetic_report_not_for_clinical_use"
+                ]
+            },
+            "parameters": [
+                {
+                    "parameter": "total_cholesterol",
+                    "value": 218,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-20",
+                    "reference_ranges": [
+                        {
+                            "text": "<200",
+                            "comparator": "<",
+                            "high": 200,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_cholesterol",
+                    "value": 143,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-20",
+                    "reference_ranges": [
+                        {
+                            "text": "<100",
+                            "comparator": "<",
+                            "high": 100,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "hdl_cholesterol",
+                    "value": 48,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-20",
+                    "reference_ranges": [
+                        {
+                            "text": ">=40",
+                            "comparator": ">=",
+                            "low": 40,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "triglycerides",
+                    "value": 135,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-20",
+                    "reference_ranges": [
+                        {
+                            "text": "<150",
+                            "comparator": "<",
+                            "high": 150,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "non_hdl_cholesterol",
+                    "value": 170,
+                    "unit": "mg/dL",
+                    "test_date": "2026-11-20",
+                    "reference_ranges": [
+                        {
+                            "text": "<130",
+                            "comparator": "<",
+                            "high": 130,
+                            "unit": "mg/dL"
+                        }
+                    ],
+                    "method": "Calculation: TC minus HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "total_cholesterol_hdl_ratio",
+                    "value": 4.5,
+                    "unit": "Ratio",
+                    "test_date": "2026-11-20",
+                    "reference_ranges": [
+                        {
+                            "text": "<5.0",
+                            "comparator": "<",
+                            "high": 5,
+                            "unit": "Ratio"
+                        }
+                    ],
+                    "method": "Calculation: TC divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_hdl_ratio",
+                    "value": 3,
+                    "unit": "Ratio",
+                    "test_date": "2026-11-20",
+                    "reference_ranges": [
+                        {
+                            "text": "<2.28*",
+                            "comparator": "<",
+                            "high": 2.28,
+                            "unit": "Ratio"
+                        }
+                    ],
+                    "method": "Calculation: LDL divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                }
+            ]
+        },
+        {
+            "report_id": "089b9363-823f-43e5-9c34-f9b9c0caf139",
+            "extraction_id": "396e454f-19c0-4c1b-9573-f5ba4acb5d29",
+            "file_name": "lipid_profile_sample_5_complete.pdf",
+            "laboratory_name": "Lab E - Sample Medical Laboratory",
+            "report_date": "2026-12-02",
+            "sample_collection_date": "2026-12-02",
+            "sample_collection_time": "09:00:00Z",
+            "patient_context": {
+                "date_of_birth": "1961-06-15",
+                "age_years": 65,
+                "sex": "male"
+            },
+            "specimen": "Serum",
+            "fasting_status": "fasting",
+            "fasting_duration_hours": 10,
+            "reference_applies_to": "adult male, fasting serum specimen (synthetic QA reference values)",
+            "quality": {
+                "analysis_status": "blocked",
+                "verification_status": "pending",
+                "source_verified": false,
+                "date_verified": false,
+                "patient_identity_verified": false,
+                "duplicate_status": "unique",
+                "reference_ranges_verified": false,
+                "is_synthetic": true,
+                "demographic_status": "matched",
+                "collection_time_source": "confirmed_extraction_unverified",
+                "clinical_analysis_allowed": false,
+                "trend_analysis_allowed": false,
+                "blocking_issues": [
+                    "clinical_authorization_not_implemented",
+                    "patient_identity_not_verified",
+                    "report_date_not_verified",
+                    "report_source_not_verified",
+                    "report_verification_not_current",
+                    "standardization_approval_pending",
+                    "synthetic_report_not_for_clinical_use"
+                ]
+            },
+            "parameters": [
+                {
+                    "parameter": "total_cholesterol",
+                    "value": 190,
+                    "unit": "mg/dL",
+                    "test_date": "2026-12-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<200",
+                            "comparator": "<",
+                            "high": 200,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_cholesterol",
+                    "value": 112,
+                    "unit": "mg/dL",
+                    "test_date": "2026-12-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<100",
+                            "comparator": "<",
+                            "high": 100,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "hdl_cholesterol",
+                    "value": 55,
+                    "unit": "mg/dL",
+                    "test_date": "2026-12-02",
+                    "reference_ranges": [
+                        {
+                            "text": ">=40",
+                            "comparator": ">=",
+                            "low": 40,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Direct homogeneous enzymatic assay",
+                    "result_origin": "reported_value",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "triglycerides",
+                    "value": 115,
+                    "unit": "mg/dL",
+                    "test_date": "2026-12-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<150",
+                            "comparator": "<",
+                            "high": 150,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Enzymatic colorimetric",
+                    "result_origin": "reported_value",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "non_hdl_cholesterol",
+                    "value": 135,
+                    "unit": "mg/dL",
+                    "test_date": "2026-12-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<130",
+                            "comparator": "<",
+                            "high": 130,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: TC minus HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "high",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "total_cholesterol_hdl_ratio",
+                    "value": 3.5,
+                    "unit": "Ratio",
+                    "test_date": "2026-12-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<5.0",
+                            "comparator": "<",
+                            "high": 5,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: TC divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                },
+                {
+                    "parameter": "ldl_hdl_ratio",
+                    "value": 2,
+                    "unit": "Ratio",
+                    "test_date": "2026-12-02",
+                    "reference_ranges": [
+                        {
+                            "text": "<2.28*",
+                            "comparator": "<",
+                            "high": 2.28,
+                            "unit": null
+                        }
+                    ],
+                    "method": "Calculation: LDL divided by HDL",
+                    "result_origin": "reported_calculation",
+                    "reported_status": "normal",
+                    "standardization_status": "matched",
+                    "technical_validation_passed": true,
+                    "standardization_review_status": "pending",
+                    "review_status": "needs_review"
+                }
+            ]
+        }
+    ]
+}

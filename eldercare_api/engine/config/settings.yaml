@@ -1,0 +1,23 @@
+analysis:
+  default_type: lipid_profile
+dates:
+  minimum_date: "1900-01-01"
+  allow_future_dates: false
+  allow_test_date_fallback: true
+  allow_report_date_fallback: true
+demographics:
+  minimum_consensus_reports: 2
+statistics:
+  rounding_decimals: 2
+  trend_tolerance: 0.01
+  minimum_regression_dates: 3
+validation:
+  non_hdl_absolute_tolerance: 1.0
+  ratio_absolute_tolerance: 0.05
+  source_concentration_resolution: 1.0
+poc:
+  approved_fixture_sha256:
+    - 47989f25d8ebf6c4986fd71483079659930f348e44d5e7a9808e09cf0f13b612
+output:
+  directory: data/output
+  save_intermediate_results: false

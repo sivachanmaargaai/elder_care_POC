@@ -1,0 +1,21 @@
+.env
+.venv/
+venv/
+stark/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# Elder Care private data and local files
+private_uploads/
+*.bak
+*.dump
+*.pem
+*.key
+.env.*
+!.env.example
+*.pyc

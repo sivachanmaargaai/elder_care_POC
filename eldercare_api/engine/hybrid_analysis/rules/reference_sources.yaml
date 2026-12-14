@@ -1,0 +1,17 @@
+configuration_version: "1.0"
+sources:
+  MAYO_LPSC1:
+    organization: Mayo Clinic Laboratories
+    title: Lipid Panel, Serum
+    test_identifier: LPSC1
+    section: Reference Values (pages 2–3)
+    url: https://www.mayocliniclabs.com/api/sitecore/testcatalog/TestCatalogSetupPDF?testid=616696
+    parameters: [total_cholesterol, ldl_cholesterol, hdl_cholesterol, triglycerides, non_hdl_cholesterol]
+  QUEST_19543:
+    organization: Quest Diagnostics
+    title: Lipid Panel with Ratios
+    test_identifier: "19543"
+    section: Reference Range(s)
+    url: https://testdirectory.questdiagnostics.com/test/test-detail/19543/lipid-panel-with-ratios?cc=MASTER&p=r
+    alternate_url: https://testdirectory.questdiagnostics.com/test/test-detail/19543/?cc=TMP
+    parameters: [total_cholesterol_hdl_ratio, ldl_hdl_ratio]

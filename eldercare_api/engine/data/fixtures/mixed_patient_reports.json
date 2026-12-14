@@ -1,0 +1,484 @@
+[
+  {
+    "patient_profile_id": "PAT001",
+    "report_id": "RPT003",
+    "file_name": "lipid_profile_sample_3_synthetic.pdf",
+    "file_type": "application/pdf",
+    "extraction_status": "completed",
+    "requested_report_type": "unknown",
+    "detected_report_type": "blood",
+    "message": "Synthetic QA fixture for Hybrid Medical Data Analysis Engine testing; not clinically verified.",
+    "synthetic": true,
+    "patient_context": {
+      "patient_name": "Alex Sample",
+      "date_of_birth": "1961-06-15",
+      "age_years": 65,
+      "sex": "male"
+    },
+    "report": {
+      "report_name": "CHEMISTRY - LIPIDS",
+      "report_type": "blood",
+      "laboratory_name": "Lab C - Sample Medical Laboratory",
+      "report_date": "2026-11-10",
+      "sample_collection_date": "2026-11-10",
+      "sample_collection_time": "08:30:00",
+      "date_review_status": "confirmed",
+      "fasting_status": "fasting",
+      "fasting_duration_hours": 12,
+      "specimen": "Serum",
+      "parameters": [
+        {
+          "test_name": "Cholesterol, Total",
+          "standard_test_name": "total_cholesterol",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "240",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported",
+          "reference_ranges": [
+            {
+              "text": "<200",
+              "low": null,
+              "high": "200",
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "Cholesterol, Total | 240 | mg/dL | <200",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "LDL-C",
+          "standard_test_name": "ldl_cholesterol",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "162",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported",
+          "reference_ranges": [
+            {
+              "text": "<100",
+              "low": null,
+              "high": "100",
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "LDL-C | 162 | mg/dL | <100",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "HDL-C",
+          "standard_test_name": "hdl_cholesterol",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "42",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported",
+          "reference_ranges": [
+            {
+              "text": ">=40",
+              "low": "40",
+              "high": null,
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": ">="
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "HDL-C | 42 | mg/dL | >=40",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "TG",
+          "standard_test_name": "triglycerides",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "180",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported",
+          "reference_ranges": [
+            {
+              "text": "<150",
+              "low": null,
+              "high": "150",
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "TG | 180 | mg/dL | <150",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "Non-HDL-C",
+          "standard_test_name": "non_hdl_cholesterol",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "198",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported_calculation",
+          "reference_ranges": [
+            {
+              "text": "<130",
+              "low": null,
+              "high": "130",
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "Non-HDL-C | 198 | mg/dL | <130",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "TC/HDL Ratio",
+          "standard_test_name": "total_cholesterol_hdl_ratio",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "5.7",
+          "value_text": null,
+          "unit": "Ratio",
+          "result_origin": "reported_calculation",
+          "reference_ranges": [
+            {
+              "text": "<5.0",
+              "low": null,
+              "high": "5.0",
+              "unit": "Ratio",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "TC/HDL Ratio | 5.7 | Ratio | <5.0",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "LDL/HDL Ratio",
+          "standard_test_name": "ldl_hdl_ratio",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "3.9",
+          "value_text": null,
+          "unit": "Ratio",
+          "result_origin": "reported_calculation",
+          "reference_ranges": [
+            {
+              "text": "<2.28*",
+              "low": null,
+              "high": "2.28",
+              "unit": "Ratio",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "LDL/HDL Ratio | 3.9 | Ratio | <2.28*",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        }
+      ]
+    }
+  },
+  {
+    "patient_profile_id": "PAT999",
+    "report_id": "RPT004",
+    "file_name": "lipid_profile_sample_4_synthetic.pdf",
+    "file_type": "application/pdf",
+    "extraction_status": "completed",
+    "requested_report_type": "unknown",
+    "detected_report_type": "blood",
+    "message": "Synthetic QA fixture for Hybrid Medical Data Analysis Engine testing; not clinically verified.",
+    "synthetic": true,
+    "patient_context": {
+      "patient_name": "Alex Sample",
+      "date_of_birth": "1961-06-15",
+      "age_years": 65,
+      "sex": "male"
+    },
+    "report": {
+      "report_name": "CHEMISTRY - LIPIDS",
+      "report_type": "blood",
+      "laboratory_name": "Lab D - Sample Diagnostics",
+      "report_date": "2026-11-20",
+      "sample_collection_date": "2026-11-20",
+      "sample_collection_time": "08:15:00",
+      "date_review_status": "confirmed",
+      "fasting_status": "fasting",
+      "fasting_duration_hours": 12,
+      "specimen": "Serum",
+      "parameters": [
+        {
+          "test_name": "Serum Total Cholesterol",
+          "standard_test_name": "total_cholesterol",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "218",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported",
+          "reference_ranges": [
+            {
+              "text": "<200",
+              "low": null,
+              "high": "200",
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "Serum Total Cholesterol | 218 | mg/dL | <200",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "LDL-Cholesterol",
+          "standard_test_name": "ldl_cholesterol",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "143",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported",
+          "reference_ranges": [
+            {
+              "text": "<100",
+              "low": null,
+              "high": "100",
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "LDL-Cholesterol | 143 | mg/dL | <100",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "HDL-Cholesterol",
+          "standard_test_name": "hdl_cholesterol",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "48",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported",
+          "reference_ranges": [
+            {
+              "text": ">=40",
+              "low": "40",
+              "high": null,
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": ">="
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "HDL-Cholesterol | 48 | mg/dL | >=40",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "Serum Triglycerides",
+          "standard_test_name": "triglycerides",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "135",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported",
+          "reference_ranges": [
+            {
+              "text": "<150",
+              "low": null,
+              "high": "150",
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "Serum Triglycerides | 135 | mg/dL | <150",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "Non HDL Cholesterol",
+          "standard_test_name": "non_hdl_cholesterol",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "170",
+          "value_text": null,
+          "unit": "mg/dL",
+          "result_origin": "reported_calculation",
+          "reference_ranges": [
+            {
+              "text": "<130",
+              "low": null,
+              "high": "130",
+              "unit": "mg/dL",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "Non HDL Cholesterol | 170 | mg/dL | <130",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "CHOL/HDL Ratio",
+          "standard_test_name": "total_cholesterol_hdl_ratio",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "4.5",
+          "value_text": null,
+          "unit": "Ratio",
+          "result_origin": "reported_calculation",
+          "reference_ranges": [
+            {
+              "text": "<5.0",
+              "low": null,
+              "high": "5.0",
+              "unit": "Ratio",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "CHOL/HDL Ratio | 4.5 | Ratio | <5.0",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        },
+        {
+          "test_name": "LDL-C/HDL-C Ratio",
+          "standard_test_name": "ldl_hdl_ratio",
+          "standardization_status": "standardized",
+          "standardization_method": "manual_mapping",
+          "standardization_review_status": "approved",
+          "value_numeric": "3.0",
+          "value_text": null,
+          "unit": "Ratio",
+          "result_origin": "reported_calculation",
+          "reference_ranges": [
+            {
+              "text": "<2.28*",
+              "low": null,
+              "high": "2.28",
+              "unit": "Ratio",
+              "applies_to": null,
+              "comparator": "<"
+            }
+          ],
+          "status": null,
+          "abnormal_flag": null,
+          "components": [],
+          "specimen": "Serum",
+          "method": null,
+          "source_page": 1,
+          "original_text": "LDL-C/HDL-C Ratio | 3.0 | Ratio | <2.28*",
+          "extraction_confidence": null,
+          "review_status": "reviewed"
+        }
+      ]
+    }
+  }
+]
