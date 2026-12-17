@@ -1,7 +1,55 @@
 from functools import lru_cache
+import json
+from urllib.parse import urlsplit
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def parse_cors_origins(raw: str | list[str] | None) -> list[str]:
+    """Parse and validate explicit CORS origins (no wildcards)."""
+    if raw is None:
+        return []
+    if isinstance(raw, list):
+        candidates = raw
+    else:
+        text = raw.strip()
+        if not text:
+            return []
+        if text.startswith("["):
+            loaded = json.loads(text)
+            if not isinstance(loaded, list) or not all(
+                isinstance(item, str) for item in loaded
+            ):
+                raise ValueError("CORS_ORIGINS JSON must be a list of origin strings.")
+            candidates = loaded
+        else:
+            candidates = text.split(",")
+
+    origins: list[str] = []
+    seen: set[str] = set()
+    for entry in candidates:
+        cleaned = entry.strip().rstrip("/")
+        if not cleaned:
+            continue
+        if cleaned == "*" or "*" in cleaned:
+            raise ValueError("Wildcard CORS origins are not allowed.")
+        parsed = urlsplit(cleaned)
+        if (
+            parsed.scheme not in ("http", "https")
+            or not parsed.netloc
+            or parsed.path
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError(
+                f"Invalid CORS origin {entry!r}; use scheme://host[:port] with no path."
+            )
+        origin = f"{parsed.scheme}://{parsed.netloc}"
+        if origin not in seen:
+            seen.add(origin)
+            origins.append(origin)
+    return origins
 
 
 class Settings(BaseSettings):
@@ -10,6 +58,7 @@ class Settings(BaseSettings):
     app_version: str = "1.0.0"
     app_env: str = "development"
     debug: bool = False
+    cors_origins: str = ""
 
     database_url: str = Field(min_length=1)
     secret_key: str = Field(min_length=32)
@@ -42,6 +91,16 @@ class Settings(BaseSettings):
     @property
     def otp_expiry_seconds(self) -> int:
         return self.otp_expiry_minutes * 60
+
+    @property
+    def parsed_cors_origins(self) -> list[str]:
+        return parse_cors_origins(self.cors_origins)
+
+    @field_validator("cors_origins")
+    @classmethod
+    def validate_cors_origins(cls, value: str) -> str:
+        parse_cors_origins(value)
+        return value
 
     model_config = SettingsConfigDict(
         env_file=".env",
