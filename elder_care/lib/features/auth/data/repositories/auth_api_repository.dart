@@ -40,6 +40,7 @@ class AuthApiRepository extends ChangeNotifier implements AuthRepository {
   final Uri _baseUri;
   final RefreshTokenStore _tokens;
   final DateTime Function() _now;
+  final bool _showDebugOtp;
   AuthSession? _session;
   OtpChallenge? otpChallenge;
   String? _verifiedPhone;
@@ -53,12 +54,14 @@ class AuthApiRepository extends ChangeNotifier implements AuthRepository {
     Uri? baseUri,
     RefreshTokenStore? tokenStore,
     DateTime Function()? now,
+    bool? showDebugOtp,
   }) : _client = client ?? http.Client(),
        _baseUri = baseUri ?? ApiConfig.apiBaseUri,
        _tokens =
            tokenStore ??
            SecureRefreshTokenStore(server: baseUri ?? ApiConfig.apiBaseUri),
-       _now = now ?? DateTime.now;
+       _now = now ?? DateTime.now,
+       _showDebugOtp = showDebugOtp ?? (kDebugMode || ApiConfig.showDebugOtp);
   AuthSession? get session => _session;
   int get sessionGeneration => _sessionEpoch;
 
@@ -439,7 +442,7 @@ class AuthApiRepository extends ChangeNotifier implements AuthRepository {
     otpChallenge = OtpChallenge(
       retryAfter: retry,
       expiresIn: expires,
-      debugCode: kDebugMode && response['debug_otp'] is String
+      debugCode: _showDebugOtp && response['debug_otp'] is String
           ? response['debug_otp'] as String
           : null,
     );

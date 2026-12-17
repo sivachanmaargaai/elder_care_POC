@@ -565,4 +565,35 @@ void main() {
       );
     },
   );
+
+  test(
+    'requestOtp keeps debugCode only when debug OTP display is enabled',
+    () async {
+      final responsePayload = {
+        'success': true,
+        'retry_after': 60,
+        'expires_in': 300,
+        'debug_otp': '654321',
+      };
+      final hidden = AuthApiRepository(
+        baseUri: baseUri,
+        tokenStore: MemoryRefreshTokens(),
+        showDebugOtp: false,
+        client: MockClient((_) async => apiResponse(responsePayload)),
+      );
+      addTearDown(hidden.dispose);
+      await hidden.requestOtp('9000000001');
+      expect(hidden.otpChallenge!.debugCode, isNull);
+
+      final shown = AuthApiRepository(
+        baseUri: baseUri,
+        tokenStore: MemoryRefreshTokens(),
+        showDebugOtp: true,
+        client: MockClient((_) async => apiResponse(responsePayload)),
+      );
+      addTearDown(shown.dispose);
+      await shown.requestOtp('9000000001');
+      expect(shown.otpChallenge!.debugCode, '654321');
+    },
+  );
 }

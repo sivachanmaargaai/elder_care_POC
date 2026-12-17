@@ -3,6 +3,7 @@ class ApiConfig {
 
   static const showConnectionCheck = bool.fromEnvironment('API_CHECK');
   static const useRealAuth = bool.fromEnvironment('USE_REAL_AUTH');
+  static const showDebugOtp = bool.fromEnvironment('SHOW_DEBUG_OTP');
   static const serverUrl = String.fromEnvironment('API_BASE_URL');
 
   static Uri get serverUri {
