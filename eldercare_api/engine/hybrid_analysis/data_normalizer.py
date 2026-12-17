@@ -118,6 +118,7 @@ def _reading(
     if origin is not None and label(origin) not in {
         "reported_value",
         "reported_calculation",
+        "unknown",
     }:
         warnings.append("Unrecognized result origin; observation excluded.")
         errors.append("Unsupported result origin.")

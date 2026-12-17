@@ -360,6 +360,13 @@ def _format_measurement(value: Any, unit: str | None, *, is_ratio: bool = False)
     return f"{formatted} {unit}"
 
 
+def _latest_summary_reading(entry: dict[str, Any]) -> Any:
+    latest = entry.get("latest_reading")
+    # An unambiguous result on the latest report can exist even when earlier
+    # results cannot be put in chronological order.
+    return latest if latest is not None else entry.get("current_reading")
+
+
 def _format_signed_measurement(value: Any, unit: str | None, *, is_ratio: bool = False) -> str | None:
     if value is None or isinstance(value, bool):
         return None
@@ -632,11 +639,11 @@ def build_summary_llm_context(llm_context: dict[str, Any]) -> dict[str, Any]:
         )
         first_date = timeline[0].get("date") if timeline else None
         prev_date = timeline[-2].get("date") if len(timeline) >= 2 else None
-        latest_date = (
-            (timeline[-1].get("date") if timeline else None)
-            or entry.get("latest_reading_date")
-            or analysis_period.get("latest_report_date")
-        )
+        latest_date = entry.get("latest_reading_date") or (
+            analysis_period.get("latest_report_date")
+            if entry.get("latest_reading") is None and entry.get("current_reading") is not None
+            else (timeline[-1].get("date") if timeline else None)
+        ) or analysis_period.get("latest_report_date")
         section = (
             "normal"
             if entry.get("requires_attention") is False
@@ -663,6 +670,11 @@ def build_summary_llm_context(llm_context: dict[str, Any]) -> dict[str, Any]:
         if total > 1 and entry.get("first_reading") == 0 and entry.get("overall_change_percent") is None:
             limitations.append(
                 "Overall percentage change is unavailable because the first reading was zero."
+            )
+        if total > 1 and entry.get("chronological_status") == "unavailable":
+            limitations.append(
+                "Multiple readings exist, but their order cannot be confirmed. "
+                "Do not use the timeline to infer the previous result or a change."
             )
 
         parameters.append(
@@ -694,7 +706,7 @@ def build_summary_llm_context(llm_context: dict[str, Any]) -> dict[str, Any]:
                 if entry.get("previous_reading") is not None
                 else None,
                 "latest": {
-                    "value": _format_num(entry.get("latest_reading"), is_ratio=is_ratio),
+                    "value": _format_num(_latest_summary_reading(entry), is_ratio=is_ratio),
                     "date": latest_date,
                     "classification": entry.get("current_classification")
                     or entry.get("classification_status"),
@@ -926,7 +938,7 @@ def _assemble_summary_content(
         nar = nar_by_param[param_id]
 
         latest_val = _format_measurement(
-            entry.get("latest_reading"), unit, is_ratio=is_ratio
+            _latest_summary_reading(entry), unit, is_ratio=is_ratio
         ) or "Unavailable"
         prev_val = _format_measurement(
             entry.get("previous_reading"), unit, is_ratio=is_ratio
@@ -945,7 +957,11 @@ def _assemble_summary_content(
                 baseline_value=entry.get("previous_reading"),
                 has_comparison=total > 1 and entry.get("previous_reading") is not None,
             )
-            or "Only one reading available; no previous reading to compare."
+            or (
+                "Only one reading available; no previous reading to compare."
+                if total == 1
+                else "Multiple readings available. A chronological comparison is unavailable."
+            )
         )
         overall_summary = _build_change_summary(
             entry.get("absolute_change"),
@@ -1477,7 +1493,7 @@ def _validate_single_parameter_narrative(
     cleaned_for_nums = _strip_dates_and_percents(point)
     found_nums = _extract_numeric_values(cleaned_for_nums)
 
-    latest_val = source.get("latest_reading")
+    latest_val = _latest_summary_reading(source)
     if latest_val is not None and not _number_in_values(float(latest_val), found_nums):
         errors.append(
             f"{parameter}: `point` must mention the latest reading ({_format_num(latest_val, is_ratio=parameter in RATIO_PARAMETERS)})."

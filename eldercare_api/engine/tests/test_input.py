@@ -76,6 +76,18 @@ def parameter(result, key=TC):
     return next(row for row in result["parameter_analysis"] if row["parameter"] == key)
 
 
+@pytest.mark.parametrize("origin, readings", [("unknown", 1), ("unexpected_origin", 0)])
+def test_result_origin_validation(origin, readings, authorize):
+    data = payload()
+    data["reports"][0]["parameters"][0]["result_origin"] = origin
+    result = analyze_reports(authorize(data), poc=True)
+
+    cholesterol = parameter(result)
+    assert cholesterol["total_readings"] == readings
+    if readings:
+        assert cholesterol["historical_readings"][0]["result_origin"] == origin
+
+
 @pytest.fixture
 def authorize(tmp_path, monkeypatch):
     settings = load_yaml(data_loader.SETTINGS_PATH)

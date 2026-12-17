@@ -1471,6 +1471,36 @@ def test_regression_worsening_stable_zero_baseline_and_missing_parameters():
     assert any("ldl_hdl_ratio" in gap or "LDL/HDL Ratio" in gap for gap in merged.data_gaps_and_limitations)
 
 
+def test_current_reading_is_shown_when_history_cannot_be_ordered():
+    service = hybrid_summary_service
+    report = analyze_reports(json.loads(FIXTURE_PATH.read_text(encoding="utf-8")), poc=True)
+    context = report["llm_context"]
+    entry = next(row for row in context["parameter_analysis"] if row["parameter"] == "total_cholesterol")
+    entry.update(
+        latest_reading=None,
+        latest_reading_date=None,
+        first_reading=None,
+        previous_reading=None,
+        chronological_status="unavailable",
+    )
+    compact = service.build_summary_llm_context(context)
+    latest = next(row for row in compact["parameters"] if row["parameter"] == entry["parameter"])["latest"]
+    assert latest["value"] == "190"
+    assert latest["date"] == context["analysis_period"]["latest_report_date"]
+
+    narrative = LLMNarrativeOutput(
+        **_sample_overview_narrative().model_dump(),
+        parameter_explanations=_diverse_param_items(),
+    )
+    merged = service._assemble_summary_content(narrative, context, compact)
+    card = next(item for item in merged.normal if item.parameter == entry["parameter"])
+    assert card.latest_value == "190 mg/dL"
+    assert card.previous_value is None
+    assert card.first_value is None
+    assert "Multiple readings available" in card.change_summary
+    assert card.overall_change_summary is None
+
+
 def test_repeated_common_phrases_never_block_verified_results_or_trigger_retries(monkeypatch):
     service = hybrid_summary_service
     by_param = {item.parameter: item for item in _diverse_param_items()}

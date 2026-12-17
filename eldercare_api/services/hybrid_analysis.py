@@ -162,11 +162,30 @@ def run_patient_hybrid_analysis(
         end_date=end_date,
         include_hybrid_fields=True,
     )
+    excluded = 0
+    if _allow_dynamic_synthetic_poc(poc):
+        reports = history["reports"]
+        synthetic_reports = [
+            entry for entry in reports
+            if entry["report"]["verification_context"].get("is_synthetic") is True
+        ]
+        excluded = len(reports) - len(synthetic_reports)
+        history = {**history, "reports": synthetic_reports}
+
     hybrid_input = build_hybrid_input(history)
     if not hybrid_input["reports"]:
-        return _empty_analysis_response(hybrid_input, analysis_type)
-    return analyze_consolidated_payload(
-        hybrid_input,
-        analysis_type=analysis_type,
-        poc=poc,
-    )
+        result = _empty_analysis_response(hybrid_input, analysis_type)
+    else:
+        result = analyze_consolidated_payload(
+            hybrid_input,
+            analysis_type=analysis_type,
+            poc=poc,
+        )
+    if excluded and "data_quality" in result:
+        warning = (
+            f"POC Mode excluded {excluded} report(s) because only reports "
+            "marked as synthetic are included."
+        )
+        result["data_quality"]["warnings"].insert(0, warning)
+        result["llm_context"]["warnings"].insert(0, warning)
+    return result

@@ -396,6 +396,24 @@ def test_get_hybrid_analysis_allows_dynamic_synthetic_db_reports_only_in_local_d
         assert dev_body["llm_context"]["ready_for_synthetic_llm_test"] is True
         assert dev_body["llm_context"]["ready_for_patient_facing_llm"] is False
         assert dev_body["analysis_context"]["observations_analyzed_for_poc"] == 7
+
+        history = hybrid_analysis_service.get_patient_report_history()
+        history["reports"].append({
+            "report_id": str(uuid4()),
+            "report": {"verification_context": {"is_synthetic": None}},
+        })
+        monkeypatch.setattr(
+            hybrid_analysis_service, "get_patient_report_history", lambda **_: history
+        )
+        mixed = client.get(
+            "/api/v1/patient-report-history/hybrid-analysis",
+            params={"patient_profile_id": str(patient_id), "poc": "true"},
+        )
+        assert mixed.status_code == 200
+        mixed_body = mixed.json()
+        assert mixed_body["analysis_context"]["total_reports"] == 1
+        assert mixed_body["llm_context"]["ready_for_synthetic_llm_test"] is True
+        assert "POC Mode excluded 1" in mixed_body["data_quality"]["warnings"][0]
     finally:
         app.dependency_overrides.clear()
 
