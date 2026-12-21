@@ -80,6 +80,10 @@ class Settings(BaseSettings):
     # Local development opt-in for running POC analysis on synthetic DB uploads
     allow_dynamic_synthetic_poc: bool = False
 
+    # Independent patient-report chatbot configuration
+    openai_chatbot_model: str = Field(default="gpt-6-luna", min_length=1)
+    chatbot_timeout_seconds: int = Field(default=90, ge=10, le=180)
+
     # OTP
     otp_bypass_enabled: bool = False
     otp_expiry_minutes: int = Field(default=5, ge=1, le=60)
