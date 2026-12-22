@@ -165,12 +165,12 @@ void main() {
           tester.getRect(find.text('Upload & Continue')).bottom,
           lessThan(680),
         );
-        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.byType(BottomAppBar), findsNothing);
         expect(tester.takeException(), isNull);
         tester.view.resetViewInsets();
         await tester.pumpAndSettle();
         await fixtures.tap(tester, 'Upload & Continue');
-        final navigationTop = tester.getRect(find.byType(NavigationBar)).top;
+        final navigationTop = tester.getRect(find.byType(BottomAppBar)).top;
         expect(
           tester.getRect(find.text('Confirm & Save Record')).bottom,
           lessThan(navigationTop),
@@ -190,7 +190,7 @@ void main() {
         await tester.ensureVisible(find.text('Back to document selection'));
         await tester.pumpAndSettle();
         final compactNavigation = tester
-            .getRect(find.byType(NavigationBar))
+            .getRect(find.byType(BottomAppBar))
             .top;
         expect(
           tester.getRect(find.text('Confirm & Save Record')).bottom,

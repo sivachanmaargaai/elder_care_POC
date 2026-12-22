@@ -32,7 +32,7 @@ List<Map<String, dynamic>> reports() => [
 ];
 
 Future<void> tab(WidgetTester tester, String label) async {
-  await tester.tap(find.widgetWithText(NavigationDestination, label));
+  await tester.tap(find.descendant(of: find.byType(BottomAppBar), matching: find.text(label)));
   await tester.pumpAndSettle();
 }
 
@@ -58,7 +58,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Good morning, Backend User'), findsOneWidget);
       expect(patientCalls, 0);
-      await tester.tap(find.widgetWithText(NavigationDestination, 'Records'));
+      await tester.tap(find.descendant(of: find.byType(BottomAppBar), matching: find.text('Records')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(patientCalls, 1);
@@ -100,6 +100,8 @@ void main() {
             )
             .first,
       );
+      await tester.drag(find.byType(ListView), const Offset(0, -120));
+      await tester.pumpAndSettle();
       await fixtures.tap(tester, 'Add New Health record');
       expect(find.text('Upload Record'), findsOneWidget);
       expect(patientCalls, 1, reason: 'Upload reuses recent owned profiles');
@@ -204,6 +206,8 @@ void main() {
             )
             .first,
       );
+      await tester.drag(find.byType(ListView), const Offset(0, -120));
+      await tester.pumpAndSettle();
       await fixtures.tap(tester, 'Add New Health record');
       final repository = tester
           .widget<LiveLabReportScreen>(find.byType(LiveLabReportScreen))

@@ -6,6 +6,7 @@ import '../../../auth/data/repositories/auth_api_repository.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../domain/entities/hybrid_health_report.dart';
 import '../../domain/entities/lab_report.dart';
+import '../../domain/entities/report_chat.dart';
 
 class LabRequestException implements Exception {
   final String message;
@@ -13,6 +14,15 @@ class LabRequestException implements Exception {
   const LabRequestException(this.message, {this.saveUncertain = false});
   @override
   String toString() => message;
+}
+
+class ReportChatException extends LabRequestException {
+  final int? statusCode;
+
+  const ReportChatException(super.message, {this.statusCode});
+
+  bool get isNoReports => statusCode == 404;
+  bool get isNotVerified => statusCode == 422;
 }
 
 class DuplicateLabReportException extends LabRequestException {
@@ -531,6 +541,85 @@ class LabReportApiRepository {
       formatMessage: 'Unable to read the generated summary. Please retry.',
     );
     return HybridSummaryReport.fromJson(data);
+  }
+
+  /// Sends a strictly report-scoped question to POST /api/v1/chat/report-assistant.
+  Future<ReportChatReply> askReportAssistant({
+    required String patientProfileId,
+    required String message,
+    List<ChatHistoryTurn> history = const [],
+    bool poc = false,
+  }) async {
+    final trimmed = message.trim();
+    if (trimmed.isEmpty) {
+      throw const ReportChatException('Please enter a question to ask.');
+    }
+    final cappedHistory = history.length > 6
+        ? history.sublist(history.length - 6)
+        : history;
+    try {
+      final response = await auth.sendAuthenticated(
+        (base, token) =>
+            http.Request('POST', base.resolve('chat/report-assistant'))
+              ..headers['Authorization'] = 'Bearer $token'
+              ..headers['Content-Type'] = 'application/json'
+              ..body = jsonEncode({
+                'patient_profile_id': patientProfileId,
+                'message': trimmed,
+                'history': [for (final turn in cappedHistory) turn.toJson()],
+                'poc': poc,
+              }),
+        timeout: const Duration(seconds: 70),
+      );
+      Object? data;
+      try {
+        data = jsonDecode(utf8.decode(response.bodyBytes));
+      } on FormatException {
+        /* May be an HTML gateway error. */
+      }
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        final detail = data is Map ? data['detail'] : null;
+        String? detailMessage;
+        if (detail is String && detail.trim().isNotEmpty) {
+          detailMessage = detail.trim();
+        } else if (detail is Map && detail['message'] is String) {
+          detailMessage = (detail['message'] as String).trim();
+        } else if (detail is List &&
+            detail.isNotEmpty &&
+            detail.first is Map &&
+            detail.first['msg'] is String) {
+          detailMessage = (detail.first['msg'] as String).trim();
+        }
+        final fallback = switch (response.statusCode) {
+          404 => 'No analyzed laboratory reports found for this patient profile.',
+          422 =>
+            'Analyzed laboratory reports are not verified/ready for chat yet.',
+          504 => 'Report assistant timed out. Please try again.',
+          502 => 'Unable to generate a response right now. Please try again.',
+          _ =>
+            'Report assistant failed (HTTP ${response.statusCode}). Please retry.',
+        };
+        throw ReportChatException(
+          detailMessage ?? fallback,
+          statusCode: response.statusCode,
+        );
+      }
+      if (data is! Map<String, dynamic>) throw const FormatException();
+      return ReportChatReply.fromJson(data);
+    } on TimeoutException {
+      throw const ReportChatException(
+        'Report assistant timed out. Please try again.',
+        statusCode: 504,
+      );
+    } on http.ClientException {
+      throw const ReportChatException(
+        'Cannot reach the report assistant. Check your connection and retry.',
+      );
+    } on FormatException {
+      throw const ReportChatException(
+        'Unable to read the report assistant response. Please retry.',
+      );
+    }
   }
 }
 

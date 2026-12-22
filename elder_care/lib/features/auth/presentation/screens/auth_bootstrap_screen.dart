@@ -49,14 +49,15 @@ class _AuthBootstrapScreenState extends State<AuthBootstrapScreen> {
                     ),
                     const SizedBox(height: 16),
                     TextButton(
-                      onPressed: () => setState(
-                        () => _restore = widget.repository.restoreSession(),
-                      ),
+                      onPressed: () => setState(() {
+                        _restore = widget.repository.restoreSession();
+                      }),
                       child: const Text('Retry'),
                     ),
                     TextButton(
-                      onPressed: () =>
-                          setState(() => _restore = Future.value(false)),
+                      onPressed: () => setState(() {
+                        _restore = Future.value(false);
+                      }),
                       child: const Text('Sign in instead'),
                     ),
                   ],

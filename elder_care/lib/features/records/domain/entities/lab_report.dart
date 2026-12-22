@@ -8,6 +8,8 @@ class PatientChoice {
   final DateTime? dateOfBirth;
   final String? gender;
   final String? bloodGroup;
+  final String? abhaNumber;
+  final bool abhaVerified;
   final List<String> conditions;
   final List<String> allergies;
   const PatientChoice({
@@ -17,6 +19,8 @@ class PatientChoice {
     this.dateOfBirth,
     this.gender,
     this.bloodGroup,
+    this.abhaNumber,
+    this.abhaVerified = false,
     this.conditions = const [],
     this.allergies = const [],
   });
@@ -37,6 +41,10 @@ class PatientChoice {
       bloodGroup: json['blood_group'] is String
           ? json['blood_group'] as String
           : null,
+      abhaNumber: json['abha_number'] is String
+          ? json['abha_number'] as String
+          : null,
+      abhaVerified: json['abha_verified'] == true,
       conditions: _profileValues(json['medical_conditions']),
       allergies: _profileValues(json['allergies']),
     );

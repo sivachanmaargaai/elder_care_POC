@@ -6,6 +6,7 @@ import '../../features/auth/data/repositories/auth_api_repository.dart';
 import '../../features/auth/data/datasources/auth_mock_datasource.dart';
 import '../../features/auth/domain/entities/registration_draft.dart';
 import '../../features/auth/presentation/screens/account_screen.dart';
+import '../../features/care/presentation/screens/care_screen.dart';
 import '../../features/onboarding/domain/family_setup.dart';
 import '../../features/onboarding/presentation/screens/family_setup_screen.dart';
 import '../../features/dashboard/data/repositories/dashboard_mock_repository.dart';
@@ -32,6 +33,7 @@ class AppRoutes {
 
   static const familyDashboard = '/family-dashboard';
   static const healthRecords = '/health-records';
+  static const care = '/care';
   static const healthInsights = '/health-insights';
   static const uploadRecord = '/upload-record';
   static const reviewExtractedData = '/review-extracted-data';
@@ -91,6 +93,7 @@ class AppRoutes {
           pages: {
             0: (_) => FamilyDashboardScreen(
               showDemoNotice: authRepository != null,
+              labReportsRepository: liveReports,
               repository: DashboardMockRepository(
                 userName:
                     authenticatedName ??
@@ -102,10 +105,16 @@ class AppRoutes {
               ),
             ),
             1: routeBuilders[healthRecords]!,
+            2: routeBuilders[care]!,
             3: routeBuilders[profile]!,
           },
         );
       },
+      care: (_) => CareScreen(
+        labReportsRepository: liveReports,
+        demoSetup: setup,
+        demoUserName: signedInUserName?.call() ?? demoAccount?.call()?.fullName,
+      ),
       healthRecords: (_) => authRepository == null
           ? HealthRecordsScreen(repository: recordsRepository)
           : LiveHealthRecordsScreen(repository: liveReports!),

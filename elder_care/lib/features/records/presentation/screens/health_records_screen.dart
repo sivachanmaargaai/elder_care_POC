@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/responsive/responsive_layout.dart';
@@ -315,7 +316,10 @@ class _HealthRecordsScreenState extends State<HealthRecordsScreen> {
                           children: [
                             Icon(
                               _categoryIcon(category),
-                              color: colors.primary,
+                              color: theme.brightness == Brightness.dark
+                                  ? colors.primary
+                                  : AppColors.peachAccent,
+                              size: 26,
                             ),
                             const SizedBox(height: AppSpacing.sm),
                             Text(

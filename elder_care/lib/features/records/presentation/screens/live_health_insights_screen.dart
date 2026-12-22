@@ -10,6 +10,7 @@ import '../../domain/entities/hybrid_health_report.dart';
 import '../../domain/entities/lab_report.dart';
 import '../widgets/hybrid_parameter_card.dart';
 import '../widgets/record_page_style.dart';
+import 'report_assistant_screen.dart';
 
 enum _SummaryDateWindow { all, days90, days180 }
 
@@ -110,6 +111,20 @@ class _LiveHealthInsightsScreenState extends State<LiveHealthInsightsScreen> {
       ..showSnackBar(SnackBar(content: Text('$label copied to clipboard.')));
   }
 
+  void _openAssistant() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ReportAssistantScreen(
+          repository: widget.repository,
+          initialPatient: widget.patient,
+          initialPocMode: _pocMode,
+          starterQuestions:
+              _summaryReport?.summary?.questionsForDoctor ?? const [],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -125,6 +140,10 @@ class _LiveHealthInsightsScreenState extends State<LiveHealthInsightsScreen> {
               icon: const Icon(Icons.refresh),
             ),
           ],
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        floatingActionButton: ReportAssistantDockButton(
+          onPressed: _openAssistant,
         ),
         bottomNavigationBar: const AppBottomNavigation(
           selectedIndex: 1,

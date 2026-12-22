@@ -107,13 +107,13 @@ class AppTheme {
           disabledForegroundColor: AppColors.lightSecondaryText,
           elevation: 0,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(12)),
+            borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
           minimumSize: const Size(double.infinity, 52),
           textStyle: const TextStyle(
             fontFamily: 'Roboto',
             fontSize: 16,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),
@@ -124,7 +124,7 @@ class AppTheme {
           side: const BorderSide(color: Colors.transparent),
           elevation: 0,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(12)),
+            borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
           minimumSize: const Size(double.infinity, 52),
           textStyle: const TextStyle(
@@ -142,23 +142,23 @@ class AppTheme {
           vertical: 16,
         ),
         border: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.lightBorder),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.lightBorder),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.lightPrimary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.lightError),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.lightError, width: 1.5),
         ),
         hintStyle: TextStyle(
@@ -176,7 +176,8 @@ class AppTheme {
         color: AppColors.lightSurface,
         elevation: 0,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
+          borderRadius: BorderRadius.all(Radius.circular(18)),
+          side: BorderSide(color: AppColors.lightBorder),
         ),
       ),
       dividerTheme: DividerThemeData(
@@ -295,13 +296,13 @@ class AppTheme {
           disabledForegroundColor: AppColors.darkSecondaryText,
           elevation: 0,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(12)),
+            borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
           minimumSize: const Size(double.infinity, 52),
           textStyle: const TextStyle(
             fontFamily: 'Roboto',
             fontSize: 16,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),
@@ -312,7 +313,7 @@ class AppTheme {
           side: const BorderSide(color: Colors.transparent),
           elevation: 0,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(12)),
+            borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
           minimumSize: const Size(double.infinity, 52),
           textStyle: const TextStyle(
@@ -330,23 +331,23 @@ class AppTheme {
           vertical: 16,
         ),
         border: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.darkBorder),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.darkBorder),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.darkPrimary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.darkError),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
           borderSide: BorderSide(color: AppColors.darkError, width: 1.5),
         ),
         hintStyle: TextStyle(
@@ -364,7 +365,8 @@ class AppTheme {
         color: AppColors.darkSurface,
         elevation: 0,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
+          borderRadius: BorderRadius.all(Radius.circular(18)),
+          side: BorderSide(color: AppColors.darkBorder),
         ),
       ),
       dividerTheme: DividerThemeData(color: AppColors.darkBorder, thickness: 1),
