@@ -6,6 +6,7 @@ import 'package:elder_care/features/dashboard/data/repositories/dashboard_mock_r
 import 'package:elder_care/features/dashboard/domain/entities/dashboard_data.dart';
 import 'package:elder_care/features/dashboard/domain/repositories/dashboard_repository.dart';
 import 'package:elder_care/features/dashboard/presentation/screens/family_dashboard_screen.dart';
+import 'package:elder_care/shared/widgets/app_bottom_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -120,7 +121,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Care screen will be added later.'), findsOneWidget);
     expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      tester.widget<AppBottomNavigation>(find.byType(AppBottomNavigation)).selectedIndex,
       0,
     );
   });
@@ -148,11 +149,11 @@ void main() {
         findsOneWidget,
       );
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester.widget<AppBottomNavigation>(find.byType(AppBottomNavigation)).selectedIndex,
         1,
       );
       expect(
-        Navigator.of(tester.element(find.byType(NavigationBar))).canPop(),
+        Navigator.of(tester.element(find.byType(AppBottomNavigation))).canPop(),
         isFalse,
       );
       await tester.tap(find.text('Home'));
@@ -161,11 +162,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Good morning, Chan'), findsOneWidget);
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester.widget<AppBottomNavigation>(find.byType(AppBottomNavigation)).selectedIndex,
         0,
       );
       expect(
-        Navigator.of(tester.element(find.byType(NavigationBar))).canPop(),
+        Navigator.of(tester.element(find.byType(AppBottomNavigation))).canPop(),
         isFalse,
       );
     },

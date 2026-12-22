@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../../../app/theme/app_colors.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
 import '../../data/repositories/lab_report_api_repository.dart';
 import '../../domain/entities/lab_report.dart';
 import 'live_health_insights_screen.dart';
 import 'live_lab_report_screen.dart';
 import '../widgets/record_page_style.dart';
+import 'report_assistant_screen.dart';
 
 String recordDate(DateTime value) =>
     '${value.day.toString().padLeft(2, '0')}/${value.month.toString().padLeft(2, '0')}/${value.year}';
@@ -45,6 +47,31 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
         builder: (_) => LiveHealthInsightsScreen(
           repository: widget.repository,
           patient: patient,
+        ),
+      ),
+    );
+  }
+
+  void _openAssistant() {
+    final target = _selectedPatient ?? _patients.firstOrNull;
+    if (target == null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Add or select a family member first to ask about lab reports.',
+            ),
+          ),
+        );
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ReportAssistantScreen(
+          repository: widget.repository,
+          initialPatient: target,
+          patients: _patients,
         ),
       ),
     );
@@ -229,29 +256,160 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
 
   Widget _recordCard(SavedLabRecord record) {
     final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
-        leading: DecoratedBox(
-          decoration: BoxDecoration(
-            color: theme.colorScheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(8),
+    final colors = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
+    final peachBg = dark
+        ? AppColors.darkPeachSurface
+        : AppColors.peachSurface;
+    final peachIcon = dark ? AppColors.darkPeachIcon : AppColors.peachAccent;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: dark
+              ? colors.outlineVariant
+              : colors.outlineVariant.withValues(alpha: 0.75),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: dark ? 0.2 : 0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
           ),
-          child: Padding(
-            padding: const EdgeInsets.all(10),
-            child: Icon(
-              record.mimeType == 'application/pdf'
-                  ? Icons.description_outlined
-                  : Icons.image_outlined,
-              size: 20,
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _showRecord(record),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: peachBg,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  record.mimeType == 'application/pdf'
+                      ? Icons.description_outlined
+                      : Icons.image_outlined,
+                  color: peachIcon,
+                  size: 23,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      record.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: colors.onSurface,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      record.hospital,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${record.reportDate == null ? 'Uploaded ${recordDate(record.createdAt.toLocal())}' : recordDate(record.reportDate!)} · ${record.mimeType == 'application/pdf' ? 'PDF' : 'Image'}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _patientDropdown(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final active = _selectedPatient;
+    final label = active?.name ?? 'All members';
+
+    return PopupMenuButton<String>(
+      tooltip: 'Select family member',
+      onSelected: (id) => setState(() => _patientId = id),
+      itemBuilder: (_) => [
+        for (final patient in _patients)
+          PopupMenuItem<String>(
+            value: patient.id,
+            child: Row(
+              children: [
+                Icon(
+                  _patientId == patient.id
+                      ? Icons.check_circle_rounded
+                      : Icons.person_outline_rounded,
+                  size: 18,
+                  color: _patientId == patient.id
+                      ? colors.primary
+                      : colors.onSurfaceVariant,
+                ),
+                const SizedBox(width: 8),
+                Flexible(child: Text(patient.name)),
+              ],
             ),
           ),
+      ],
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: colors.secondary,
+          borderRadius: BorderRadius.circular(12),
         ),
-        title: Text(record.title, style: theme.textTheme.titleSmall),
-        subtitle: Text(
-          '${record.hospital}\n${record.reportDate == null ? 'Uploaded ${recordDate(record.createdAt.toLocal())}' : recordDate(record.reportDate!)} · ${record.mimeType == 'application/pdf' ? 'PDF' : 'Image'}',
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.person_outline_rounded,
+              size: 19,
+              color: colors.onSurface,
+            ),
+            const SizedBox(width: 8),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 140),
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: colors.onSurface,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14.5,
+                ),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Icon(
+              Icons.keyboard_arrow_down_rounded,
+              size: 20,
+              color: colors.onSurface,
+            ),
+          ],
         ),
-        onTap: () => _showRecord(record),
       ),
     );
   }
@@ -259,6 +417,9 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
+    final peachIcon = dark ? AppColors.darkPeachSurface : AppColors.peachAccent;
     final memberRecords = _records
         .where((r) => _patientId == null || r.patientId == _patientId)
         .toList();
@@ -274,8 +435,13 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
               ? a.createdAt.compareTo(b.createdAt)
               : b.createdAt.compareTo(a.createdAt),
         );
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return RecordPageStyle(
       child: Scaffold(
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        floatingActionButton: keyboardOpen
+            ? null
+            : ReportAssistantDockButton(onPressed: _openAssistant),
         bottomNavigationBar: const AppBottomNavigation(selectedIndex: 1),
         body: SafeArea(
           child: Align(
@@ -286,7 +452,7 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
                 onRefresh: () => _load(forceRefresh: true),
                 child: ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 56),
                   itemCount: filtered.length + 2,
                   itemBuilder: (context, index) {
                     if (index == 0) {
@@ -295,79 +461,95 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
                         children: [
                           Text(
                             'Health overview',
-                            style: theme.textTheme.titleLarge,
+                            style: theme.textTheme.headlineMedium?.copyWith(
+                              color: colors.onSurface,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.4,
+                            ),
                           ),
-                          const Text('Manage your family’s medical documents'),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Manage your family’s medical documents',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: colors.onSurfaceVariant,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
                           TextField(
                             controller: _searchController,
                             decoration: const InputDecoration(
-                              hintText: 'Search records, hospitals, patients…',
-                              prefixIcon: Icon(Icons.search),
+                              hintText: 'Search records, hospitals, patients',
+                              prefixIcon: Icon(Icons.search_rounded),
                               isDense: true,
                             ),
                             onChanged: (v) => setState(() => _search = v),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 14),
                           Wrap(
                             alignment: WrapAlignment.spaceBetween,
                             crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: 8,
-                            runSpacing: 6,
+                            spacing: 10,
+                            runSpacing: 10,
                             children: [
-                              Text(
-                                'Family member',
-                                style: theme.textTheme.titleSmall,
-                              ),
+                              if (_patients.isNotEmpty)
+                                _patientDropdown(context),
                               if (_selectedPatient != null)
-                                FilledButton.tonalIcon(
-                                  style: FilledButton.styleFrom(
-                                    minimumSize: const Size(0, 34),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 6,
+                                Material(
+                                  color: colors.secondary,
+                                  borderRadius: BorderRadius.circular(12),
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    onTap: () =>
+                                        _openInsights(_selectedPatient!),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                        vertical: 11,
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            Icons.auto_graph_rounded,
+                                            size: 18,
+                                            color: colors.onSurface,
+                                          ),
+                                          const SizedBox(width: 7),
+                                          Text(
+                                            'View Health Summary',
+                                            style: TextStyle(
+                                              color: colors.onSurface,
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 13.5,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                  onPressed: () =>
-                                      _openInsights(_selectedPatient!),
-                                  icon: const Icon(
-                                    Icons.auto_graph_outlined,
-                                    size: 16,
-                                  ),
-                                  label: const Text('View Health Summary'),
-                                ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              for (final patient in _patients)
-                                ChoiceChip(
-                                  label: Text(patient.name),
-                                  tooltip: patient.label,
-                                  selected: _patientId == patient.id,
-                                  onSelected: (_) =>
-                                      setState(() => _patientId = patient.id),
                                 ),
                             ],
                           ),
                           if (_loading && _loadedOnce)
-                            const LinearProgressIndicator(),
+                            const Padding(
+                              padding: EdgeInsets.only(top: 10),
+                              child: LinearProgressIndicator(),
+                            ),
                           if (_loading && !_loadedOnce)
                             const Padding(
                               padding: EdgeInsets.all(20),
                               child: Center(child: CircularProgressIndicator()),
                             ),
                           if (_error != null) ...[
+                            const SizedBox(height: 8),
                             if (_loadedOnce)
                               const Text(
                                 'Unable to refresh. Showing previously loaded records.',
                               ),
                             Text(
                               _error!,
-                              style: TextStyle(color: theme.colorScheme.error),
+                              style: TextStyle(color: colors.error),
                             ),
                             TextButton(
                               onPressed: _loading
@@ -376,22 +558,33 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
                               child: const Text('Retry loading records'),
                             ),
                           ],
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 16),
                           Row(
                             children: [
                               Expanded(
                                 child: Text(
                                   'Record categories',
-                                  style: theme.textTheme.titleSmall,
+                                  style: theme.textTheme.titleLarge?.copyWith(
+                                    color: colors.onSurface,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 20,
+                                  ),
                                 ),
                               ),
                               TextButton(
                                 onPressed: () =>
                                     setState(() => _category = null),
-                                child: const Text('View all'),
+                                child: Text(
+                                  'View all',
+                                  style: TextStyle(
+                                    color: colors.onSurface,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                               ),
                             ],
                           ),
+                          const SizedBox(height: 4),
                           LayoutBuilder(
                             builder: (context, constraints) => Wrap(
                               spacing: 12,
@@ -405,18 +598,36 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
                                 ])
                                   SizedBox(
                                     width: (constraints.maxWidth - 12) / 2,
-                                    child: Card(
-                                      margin: EdgeInsets.zero,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                        side: BorderSide(
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: colors.surface,
+                                        borderRadius: BorderRadius.circular(16),
+                                        border: Border.all(
                                           color: _category == category
-                                              ? theme.colorScheme.primary
-                                              : Colors.transparent,
+                                              ? colors.primary
+                                              : (dark
+                                                    ? colors.outlineVariant
+                                                    : colors.outlineVariant
+                                                          .withValues(
+                                                            alpha: 0.75,
+                                                          )),
+                                          width: _category == category
+                                              ? 1.6
+                                              : 1.0,
                                         ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(
+                                              alpha: dark ? 0.2 : 0.03,
+                                            ),
+                                            blurRadius: 10,
+                                            offset: const Offset(0, 3),
+                                          ),
+                                        ],
                                       ),
+                                      clipBehavior: Clip.antiAlias,
                                       child: InkWell(
-                                        borderRadius: BorderRadius.circular(10),
+                                        borderRadius: BorderRadius.circular(16),
                                         onTap: () => setState(
                                           () =>
                                               _category = _category == category
@@ -440,20 +651,33 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
                                                     ? Icons
                                                           .document_scanner_outlined
                                                     : Icons.folder_outlined,
-                                                size: 22,
+                                                size: 26,
+                                                color: peachIcon,
                                               ),
                                               const SizedBox(height: 8),
                                               Text(
                                                 category,
-                                                style:
-                                                    theme.textTheme.bodyMedium,
+                                                style: theme
+                                                    .textTheme
+                                                    .titleSmall
+                                                    ?.copyWith(
+                                                      color: colors.onSurface,
+                                                      fontWeight:
+                                                          FontWeight.w800,
+                                                    ),
                                               ),
+                                              const SizedBox(height: 2),
                                               Text(
                                                 _loading && !_loadedOnce
                                                     ? 'Loading…'
                                                     : '${category == 'Lab Reports' ? memberRecords.length : 0} ${category == 'Lab Reports' && memberRecords.length == 1 ? 'record' : 'records'}',
-                                                style:
-                                                    theme.textTheme.bodySmall,
+                                                style: theme.textTheme.bodySmall
+                                                    ?.copyWith(
+                                                      color: colors
+                                                          .onSurfaceVariant,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
                                               ),
                                             ],
                                           ),
@@ -464,19 +688,39 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 22),
                           Text(
                             'All records',
-                            style: theme.textTheme.titleSmall,
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              color: colors.onSurface,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 20,
+                            ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 10),
                           Wrap(
                             spacing: 8,
+                            runSpacing: 8,
                             children: [
                               for (final order in ['All', 'Recent', 'Oldest'])
                                 ChoiceChip(
-                                  label: Text(order),
+                                  label: Text(
+                                    order,
+                                    style: TextStyle(
+                                      color: colors.onSurface,
+                                      fontWeight: _order == order
+                                          ? FontWeight.w800
+                                          : FontWeight.w600,
+                                    ),
+                                  ),
                                   selected: _order == order,
+                                  selectedColor: colors.secondary,
+                                  backgroundColor: colors.surface,
+                                  side: BorderSide(
+                                    color: _order == order
+                                        ? Colors.transparent
+                                        : colors.outlineVariant,
+                                  ),
                                   onSelected: (_) =>
                                       setState(() => _order = order),
                                 ),
@@ -503,13 +747,17 @@ class _LiveHealthRecordsScreenState extends State<LiveHealthRecordsScreen> {
                               padding: EdgeInsets.only(top: 8),
                               child: Text('Showing the latest 100 reports.'),
                             ),
-                          const SizedBox(height: 20),
-                          FilledButton(
-                            onPressed:
-                                _openingUpload || (_loading && !_loadedOnce)
-                                ? null
-                                : _upload,
-                            child: const Text('Add New Health record'),
+                          const SizedBox(height: 16),
+                          SizedBox(
+                            height: 54,
+                            child: FilledButton.icon(
+                              onPressed:
+                                  _openingUpload || (_loading && !_loadedOnce)
+                                  ? null
+                                  : _upload,
+                              icon: const Icon(Icons.add_rounded, size: 22),
+                              label: const Text('Add New Health record'),
+                            ),
                           ),
                         ],
                       );

@@ -4,6 +4,7 @@ from models.lab_report import LabReport, LabResultRecord
 from models.lab_test_catalog import LabTestCatalog
 from models.patient_profile import PatientProfile
 from models.user import User
+from models.chatbot import ChatConversation, ChatMessage
 
 __all__ = [
     "User",
@@ -13,6 +14,8 @@ __all__ = [
     "LabReport",
     "LabResultRecord",
     "LabTestCatalog",
+    "ChatConversation",
+    "ChatMessage",
 ]
 
 from models.lab_verification_audit import LabVerificationAudit

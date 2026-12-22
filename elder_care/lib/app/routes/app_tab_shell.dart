@@ -47,7 +47,7 @@ class _AppTabShellState extends State<AppTabShell> {
                   builder: (_, index, _) => _TabPages(
                     index: index,
                     visited: _visited,
-                    pages: widget.pages,
+                    pages: widget.pages,  
                   ),
                 )
               : widget.routes[settings.name] ??

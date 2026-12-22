@@ -9,6 +9,8 @@ from routes.patient_profiles import router as patient_profiles_router
 from routes.lab_reports import router as lab_reports_router
 from routes.patient_report_history import router as patient_report_history_router
 from routes.lab_verification import router as lab_verification_router
+from routes.report_chat import router as report_chat_router
+from routes.chatbot import router as chatbot_router
 
 
 _DEV_CORS_ORIGINS = ["http://localhost:3000", "http://localhost:5173"]
@@ -55,6 +57,8 @@ def create_app(app_settings: Settings = settings) -> FastAPI:
     application.include_router(lab_reports_router, prefix="/api/v1")
     application.include_router(patient_report_history_router, prefix="/api/v1")
     application.include_router(lab_verification_router, prefix="/api/v1")
+    application.include_router(report_chat_router, prefix="/api/v1")
+    application.include_router(chatbot_router, prefix="/api/v1")
 
     @application.get("/", tags=["Health"])
     def root():
